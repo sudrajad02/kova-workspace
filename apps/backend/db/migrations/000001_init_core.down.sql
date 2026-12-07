@@ -1,0 +1,12 @@
+DROP TABLE IF EXISTS issue_comments;
+DROP TABLE IF EXISTS agent_run_events;
+DROP TABLE IF EXISTS agent_runs;
+DROP TABLE IF EXISTS issues;
+DROP TABLE IF EXISTS projects;
+DROP TABLE IF EXISTS github_installations;
+DROP TABLE IF EXISTS api_keys;
+DROP TABLE IF EXISTS workspace_secrets;
+DROP TABLE IF EXISTS workspace_members;
+DROP TABLE IF EXISTS workspaces;
+DROP TABLE IF EXISTS refresh_tokens;
+DROP TABLE IF EXISTS users;

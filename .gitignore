@@ -1,0 +1,23 @@
+# Env & secrets
+.env
+.env.local
+.env.*.local
+
+# Go build & test artifacts
+bin/
+dist/
+coverage.out
+*.test
+
+# Node / Frontend
+node_modules/
+apps/web/dist/
+apps/web/.vite/
+apps/web/node_modules/
+
+# IDE & OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo

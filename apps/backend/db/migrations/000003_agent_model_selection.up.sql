@@ -1,0 +1,5 @@
+ALTER TABLE projects
+    ADD COLUMN default_model VARCHAR(120) NOT NULL DEFAULT '';
+
+ALTER TABLE agent_runs
+    ADD COLUMN model VARCHAR(120) NOT NULL DEFAULT '';

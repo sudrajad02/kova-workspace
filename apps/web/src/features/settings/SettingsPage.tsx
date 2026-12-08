@@ -168,20 +168,7 @@ function MCPKeysTab({ workspaceId }: { workspaceId: string }) {
     ),
     claude: `claude mcp add --transport http todoflow ${MCP_ENDPOINT} --header "Authorization: Bearer ${tokenPlaceholder}"`,
     codex: `export TODOFLOW_MCP_TOKEN="${tokenPlaceholder}"\ncodex mcp add todoflow --url ${MCP_ENDPOINT} --bearer-token-env-var TODOFLOW_MCP_TOKEN`,
-    antigravity: JSON.stringify(
-      {
-        mcpServers: {
-          todoflow: {
-            url: MCP_ENDPOINT,
-            headers: {
-              Authorization: `Bearer ${tokenPlaceholder}`,
-            },
-          },
-        },
-      },
-      null,
-      2,
-    ),
+    antigravity: `agy mcp add --header "Authorization: Bearer ${tokenPlaceholder}" todoflow ${MCP_ENDPOINT}`,
   };
 
   const keys = keysQuery.data ?? [];
@@ -341,11 +328,11 @@ function MCPKeysTab({ workspaceId }: { workspaceId: string }) {
           <div className="bg-[#0b1120] text-slate-100 rounded-xl overflow-hidden border border-slate-800">
             <div className="flex items-center justify-between px-3.5 py-2 border-b border-slate-800 bg-slate-900/90">
               <span className="text-[11px] font-mono text-slate-400">
-                {clientTab === "claude" || clientTab === "codex"
+                {clientTab === "claude" ||
+                clientTab === "codex" ||
+                clientTab === "antigravity"
                   ? "bash"
-                  : clientTab === "antigravity"
-                    ? "~/.gemini/config/mcp_config.json"
-                    : "mcp.json"}
+                  : "mcp.json"}
               </span>
               <button
                 type="button"
@@ -373,6 +360,17 @@ function MCPKeysTab({ workspaceId }: { workspaceId: string }) {
               {configSnippets[clientTab]}
             </pre>
           </div>
+          {clientTab === "antigravity" && (
+            <p className="text-xs text-slate-500">
+              Menyimpan konfigurasi ke{" "}
+              <code className="font-mono text-slate-700">
+                ~/.gemini/config/mcp_config.json
+              </code>{" "}
+              dan wajib aktif sebelum menjalankan issue dengan runner{" "}
+              <code className="font-mono text-slate-700">agy</code>. Cek status
+              dengan <code className="font-mono text-slate-700">agy mcp list</code>.
+            </p>
+          )}
         </CardContent>
       </Card>
 

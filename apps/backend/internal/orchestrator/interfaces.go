@@ -68,3 +68,9 @@ type AgentRunner interface {
 	BuildEnv(in RunnerInput) map[string]string
 	BuildCommand(in RunnerInput) []string
 }
+
+// PreflightRunner is optionally implemented by runners that must validate
+// external prerequisites (such as MCP server registration) before execution.
+type PreflightRunner interface {
+	Preflight(ctx context.Context, in RunnerInput) error
+}

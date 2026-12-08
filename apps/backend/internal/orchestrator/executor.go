@@ -110,6 +110,23 @@ func (e *Executor) Execute(ctx context.Context, payload redis.AgentRunTaskPayloa
 		return e.failRun(ctx, run, emitter, nil, err)
 	}
 
+	mcpEndpoint := e.cfg.MCPPublicURL
+	if provider.Name() == "docker" {
+		mcpEndpoint = e.cfg.MCPSandboxURL
+	}
+
+	if preflight, ok := runner.(PreflightRunner); ok {
+		if err := preflight.Preflight(ctx, RunnerInput{
+			IssueKey:        detail.Issue.IssueKey,
+			MCPEndpoint:     mcpEndpoint,
+			Model:           strings.TrimSpace(run.Model),
+			ReasoningEffort: strings.TrimSpace(run.ReasoningEffort),
+			IsSandboxed:     provider.Name() == "docker",
+		}); err != nil {
+			return e.failRun(ctx, run, emitter, nil, fmt.Errorf("runner MCP preflight failed: %w", err))
+		}
+	}
+
 	// Setup cancellation listener + hard execution timeout.
 	timeout := e.cfg.SandboxTimeout
 	if timeout <= 0 {
@@ -239,11 +256,6 @@ func (e *Executor) Execute(ctx context.Context, payload redis.AgentRunTaskPayloa
 			cleanupOnExit = true
 		}
 		return e.failRun(ctx, run, emitter, redactor, fmt.Errorf("mark running: %w", err))
-	}
-
-	mcpEndpoint := e.cfg.MCPPublicURL
-	if provider.Name() == "docker" {
-		mcpEndpoint = e.cfg.MCPSandboxURL
 	}
 
 	baseShort := handle.BaseCommit

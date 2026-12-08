@@ -68,12 +68,12 @@ func BuildAgentPrompt(proj sqlcgen.Project, detail issue.IssueDetailDTO, branchN
 	if branchMode == "active_branch" {
 		fmt.Fprintf(&b, "1. Work directly in the current local working tree on active branch `%s`; do NOT switch or create branches and do NOT run `git push`.\n", branchName)
 		b.WriteString("2. Implement the requested change cleanly and run the relevant tests/builds to verify.\n")
-		b.WriteString("3. If TodoFlow MCP tools are connected, you may post progress notes with `add_issue_comment`.\n")
+		fmt.Fprintf(&b, "3. Use the connected TodoFlow MCP tools as the centralized source of truth for issue `%s`: call `get_issue` if you need to re-check latest details/comments, update verified acceptance criteria via `update_issue` when applicable, and ALWAYS post a concise implementation & verification summary with `add_issue_comment` before finishing.\n", detail.Issue.IssueKey)
 		b.WriteString("4. Leave your modified files uncommitted in the working tree; the developer will review and commit manually.\n")
 	} else {
 		fmt.Fprintf(&b, "1. Work exclusively on branch `%s`; never push directly to `%s`.\n", branchName, effectiveBase)
 		b.WriteString("2. Implement the requested change cleanly and run the relevant tests/builds to verify.\n")
-		b.WriteString("3. If TodoFlow MCP tools are connected, you may post progress notes with `add_issue_comment`.\n")
+		fmt.Fprintf(&b, "3. Use the connected TodoFlow MCP tools as the centralized source of truth for issue `%s`: call `get_issue` if you need to re-check latest details/comments, update verified acceptance criteria via `update_issue` when applicable, and ALWAYS post a concise implementation & verification summary with `add_issue_comment` before finishing.\n", detail.Issue.IssueKey)
 		b.WriteString("4. Leave your modified files in the working tree; the orchestrator handles final git commit and review transition.\n")
 	}
 
